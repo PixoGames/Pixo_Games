@@ -73,8 +73,8 @@ const DEFAULT_GAMES = [
     id: 2,
     title: 'Wolf Recing',
     genre: 'مسابقه ای',
-    image: 'images/game2.jpg',
-    link: 'https://rubika.ir/Pixo_Games',
+    image: 'images/IMG_20261106_003620_622.jpg',
+    link: 'https://s101.picofile.com/d/0eFlbbT2seYUgDNw8bhkcxgjTJ9V5xRzdyuQYgcdty4kXLMQk7nwEgZSeNI3zmStWhmlbxTOhafyeov9CUv5ioDE/pixo%20games.zip',
     desc: 'با سرعت بالا و گرافیک بالا یه رانندگی حرفه ای'
   },
   {
