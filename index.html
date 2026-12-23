@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pixo games | دنیای بازی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- پس‌زمینه ذرات نئونی -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ناحیه حساس به موس در لبه چپ -->
+  <div id="sidebar-trigger" title="منو"></div>
+  <div id="sidebar-handle" title="منو"></div>
+
+  <!-- سایدبار کشویی سمت چپ -->
+  <aside id="left-sidebar">
+    <div class="space-y-8">
+      <div class="border-b border-cyan-500/20 pb-5 flex items-center justify-between">
+        <a href="#home" data-view="home" class="sidebar-link text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-purple-500 neon-text">
+          pixo games
+        </a>
+        <button id="close-sidebar-btn" class="md:hidden text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <nav class="flex flex-col gap-3 text-base font-bold text-gray-300">
+        <a href="#home" data-view="home" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-cyan-500/10 hover:text-cyan-300 border border-transparent hover:border-cyan-500/30 transition-all">
+          <span>🏠</span>
+          <span>خانه</span>
+        </a>
+        <a href="#all-games" data-view="all-games" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-cyan-500/10 hover:text-cyan-300 border border-transparent hover:border-cyan-500/30 transition-all">
+          <span>🎮</span>
+          <span>تمام بازی‌ها</span>
+        </a>
+        <a href="#support" data-view="home" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-cyan-500/10 hover:text-cyan-300 border border-transparent hover:border-cyan-500/30 transition-all">
+          <span>💬</span>
+          <span>پشتیبانی</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- بخش حساب کاربری در پایین سایدبار -->
+    <div class="border-t border-white/10 pt-5 space-y-3">
+      <div id="guest-actions" class="flex flex-col gap-2.5">
+        <button id="open-login-btn" class="w-full px-4 py-2.5 rounded-xl border border-cyan-500/40 text-cyan-300 text-sm font-bold hover:bg-cyan-500/10 transition">
+          ورود به حساب
+        </button>
+        <button id="open-register-btn" class="w-full neon-btn text-white text-sm font-bold px-4 py-2.5 rounded-xl">
+          ثبت‌نام
+        </button>
+      </div>
+
+      <button id="user-panel-btn" class="hidden w-full items-center justify-between gap-2 px-4 py-3 rounded-xl border border-purple-500/50 bg-purple-900/20 hover:bg-purple-900/40 transition text-sm font-bold">
+        <span id="header-username" class="truncate"></span>
+        <span id="header-owner-badge" class="owner-badge hidden shrink-0">owner site</span>
+      </button>
+
+      <p class="text-[11px] text-gray-500 text-center pt-2">© 2026 pixo games</p>
+    </div>
+  </aside>
+
+  <!-- هدر ساده بالایی -->
+  <header class="sticky top-0 z-30 border-b border-cyan-500/10 bg-[#07070c]/60 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#home" data-view="home" class="sidebar-link text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-purple-500 neon-text">
+        pixo games
+      </a>
+      <span class="text-xs text-cyan-400/70 hidden sm:inline">موس را به سمت چپ صفحه ببرید ◄</span>
+    </div>
+  </header>
+
+  <!-- بخش اصلی -->
+  <main class="flex-1">
+    <!-- نمای خانه -->
+    <div id="home-view">
+      <section id="home" class="max-w-6xl mx-auto px-5 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <h1 class="text-4xl md:text-6xl font-black leading-tight">
+            به دنیای
+            <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-purple-500 neon-text">pixo games</span>
+            خوش آمدید
+          </h1>
+          <p class="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl">
+            پلتفرم رسمی و اختصاصی برای معرفی و ارائه بازی‌های pixo games. برای دیدن آرشیو کامل، از منوی سمت چپ وارد «تمام بازی‌ها» شوید.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button id="hero-all-games-btn" class="neon-btn text-white font-bold px-7 py-3.5 rounded-xl">
+              ورود به پنل تمام بازی‌ها
+            </button>
+          </div>
+        </div>
+
+        <!-- کارت برند -->
+        <div class="flex justify-center">
+          <div class="neon-card rounded-3xl p-10 w-full max-w-sm text-center relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-32 h-32 bg-cyan-500/20 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-purple-600/25 rounded-full blur-2xl"></div>
+            <div class="relative z-10 space-y-4">
+              <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-3xl font-black shadow-lg shadow-cyan-500/30">
+                P
+              </div>
+              <h2 class="text-2xl font-black tracking-widest text-white">PIXO GAMES</h2>
+              <p class="text-xs text-cyan-300/80 uppercase tracking-[0.2em]">Official Gaming Studio</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- پنل اختصاصی تمام بازی‌ها -->
+    <section id="all-games-panel" class="hidden max-w-6xl mx-auto px-5 py-16 space-y-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-500/20 pb-5">
+        <div>
+          <h2 class="text-3xl font-black text-white">پنل تمام بازی‌ها</h2>
+          <p class="text-xs text-cyan-300/80 mt-1">۴ بازی منتخب آماده نمایش (کاورها با نسبت 1000×562)</p>
+        </div>
+        <button id="back-home-btn" class="px-4 py-2.5 rounded-xl border border-cyan-500/40 text-cyan-300 text-sm font-bold hover:bg-cyan-500/10 transition">
+          ← بازگشت به خانه
+        </button>
+      </div>
+
+      <div id="games-container"></div>
+    </section>
+  </main>
+
+  <!-- فوتر ۳ ستونه -->
+  <footer id="support" class="border-t border-cyan-500/20 bg-[#050509] mt-16">
+    <div class="max-w-6xl mx-auto px-5 py-12 grid md:grid-cols-3 gap-10 text-sm">
+      <div class="space-y-3">
+        <h3 class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 to-purple-500">
+          pixo games
+        </h3>
+        <p class="text-gray-400 leading-relaxed">
+          مرجع رسمی بازی‌ها و پروژه‌های تیم pixo games.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-bold text-white">دسترسی سریع</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#home" data-view="home" class="sidebar-link hover:text-cyan-400 transition-colors">خانه</a></li>
+          <li><a href="#all-games" data-view="all-games" class="sidebar-link hover:text-cyan-400 transition-colors">تمام بازی‌ها</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-bold text-white">پشتیبانی</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li>
+            <a href="https://rubika.ir/Pixo_Games" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">
+              تماس با پشتیبانی
+            </a>
+          </li>
+          <li>
+            <a href="https://rubika.ir/abams_mozi" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">
+              گزارش باگ‌ها
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center text-xs text-gray-600 border-t border-white/5 py-5">
+      © 2026 pixo games — تمامی حقوق محفوظ است.
+    </div>
+  </footer>
+
+  <!-- مودال ورود و ثبت‌نام جداگانه -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="neon-card rounded-2xl w-full max-w-md p-6 relative">
+      <button id="close-auth-btn" class="absolute top-4 left-4 text-gray-400 hover:text-white text-xl">✕</button>
+
+      <div class="grid grid-cols-2 gap-2 mb-6 bg-black/40 p-1 rounded-xl">
+        <button id="tab-login" class="py-2 rounded-lg text-sm font-bold transition">ورود</button>
+        <button id="tab-register" class="py-2 rounded-lg text-sm font-bold transition">ثبت‌نام</button>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <input id="login-username" type="text" required placeholder="نام کاربری (Username)" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-cyan-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400" />
+        <input id="login-password" type="password" required placeholder="رمز عبور" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-cyan-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400" />
+        <button type="submit" class="w-full neon-btn text-white font-bold py-3 rounded-xl">ورود به حساب</button>
+      </form>
+
+      <form id="register-form" class="hidden space-y-4">
+        <input id="reg-name" type="text" required placeholder="نام و نام خانوادگی" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-cyan-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400" />
+        <input id="reg-username" type="text" required placeholder="نام کاربری (Username)" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-cyan-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400" />
+        <input id="reg-password" type="password" required placeholder="رمز عبور" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-cyan-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400" />
+        <button type="submit" class="w-full neon-btn text-white font-bold py-3 rounded-xl">ساخت حساب کاربری</button>
+      </form>
+
+      <p id="auth-msg" class="text-center text-xs mt-4 hidden"></p>
+    </div>
+  </div>
+
+  <!-- مودال پنل کاربری و ادمین -->
+  <div id="panel-modal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="neon-card rounded-2xl w-full max-w-2xl p-6 relative my-auto max-h-[90vh] overflow-y-auto">
+      <button id="close-panel-btn" class="absolute top-4 left-4 text-gray-400 hover:text-white text-xl">✕</button>
+
+      <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-xl font-black">
+          <span id="panel-avatar">U</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="panel-name" class="text-xl font-black text-white"></h3>
+            <span id="panel-owner-badge" class="owner-badge hidden">owner site</span>
+          </div>
+          <p id="panel-role-text" class="text-xs text-cyan-400"></p>
+        </div>
+      </div>
+
+      <div class="mb-6 text-sm">
+        <div class="bg-black/40 p-4 rounded-xl border border-white/5">
+          <span class="text-gray-400 block text-xs mb-1">نام کاربری</span>
+          <span id="panel-username" class="font-bold text-white"></span>
+        </div>
+      </div>
+
+      <div id="admin-section" class="hidden space-y-6 border-t border-amber-500/30 pt-6 mt-6">
+        <h4 class="text-lg font-black text-amber-400">پنل مدیریت کل (Owner Site)</h4>
+
+        <div class="bg-black/40 p-4 rounded-xl border border-cyan-500/20 space-y-3">
+          <h5 class="text-sm font-bold text-cyan-300">افزودن بازی جدید به سایت</h5>
+          <form id="add-game-form" class="grid sm:grid-cols-2 gap-3">
+            <input id="new-game-title" type="text" required placeholder="نام بازی" class="px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-sm text-white" />
+            <input id="new-game-genre" type="text" required placeholder="ژانر (مثلاً اکشن)" class="px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-sm text-white" />
+            <input id="new-game-image" type="text" placeholder="مسیر عکس (مثلاً images/s.jpg)" class="sm:col-span-2 px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-sm text-white" />
+            <input id="new-game-link" type="url" placeholder="لینک بازی یا دانلود (مثلاً https://rubika.ir/Pixo_Games)" class="sm:col-span-2 px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-sm text-white" />
+            <input id="new-game-desc" type="text" required placeholder="توضیح کوتاه بازی" class="sm:col-span-2 px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-sm text-white" />
+            <button type="submit" class="sm:col-span-2 neon-btn text-white text-sm font-bold py-2 rounded-lg">افزودن بازی</button>
+          </form>
+        </div>
+
+        <div class="bg-black/40 p-4 rounded-xl border border-purple-500/20 space-y-3">
+          <h5 class="text-sm font-bold text-purple-300">لیست همه کاربران (<span id="users-count">0</span>)</h5>
+          <div id="admin-users-list" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/10 flex justify-end">
+        <button id="logout-btn" class="px-5 py-2.5 rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600/40 text-sm font-bold transition">
+          خروج از حساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
